@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidup Sehat - Portal Kesehatan Terpercaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 120px 2rem 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card input, .feature-card select {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* News Section */
+        .news {
+            padding: 60px 0;
+        }
+
+        .news h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: scale(1.03);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-excerpt {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Tips Section */
+        .tips {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 60px 0;
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .creator {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #555;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌿 Hidup Sehat</div>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#news">Berita</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Selamat Datang di Portal Hidup Sehat</h1>
+        <p>Wujudkan hidup yang lebih sehat dan bahagia dengan informasi kesehatan terpercaya dan fitur-fitur yang membantu Anda menjaga kesehatan</p>
+        <button class="btn" onclick="showNotification()">Mulai Hidup Sehat</button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Fitur Kesehatan</h2>
+            <div class="feature-grid">
+                <!-- BMI Calculator -->
+                <div class="feature-card">
+                    <h3>📊 Kalkulator BMI</h3>
+                    <p>Hitung Indeks Massa Tubuh Anda</p>
+                    <input type="number" id="weight" placeholder="Berat Badan (kg)">
+                    <input type="number" id="height" placeholder="Tinggi Badan (cm)">
+                    <button class="btn" onclick="calculateBMI()">Hitung BMI</button>
+                    <div id="bmi-result" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Water Reminder -->
+                <div class="feature-card">
+                    <h3>💧 Pengingat Minum Air</h3>
+                    <p>Atur pengingat untuk minum air putih</p>
+                    <select id="water-interval">
+                        <option value="30">Setiap 30 menit</option>
+                        <option value="60">Setiap 1 jam</option>
+                        <option value="120">Setiap 2 jam</option>
+                    </select>
+                    <button class="btn" onclick="setWaterReminder()">Aktifkan Pengingat</button>
+                    <div id="water-status" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Calorie Calculator -->
+                <div class="feature-card">
+                    <h3>🔥 Kalkulator Kalori</h3>
+                    <p>Hitung kebutuhan kalori harian Anda</p>
+                    <select id="gender">
+                        <option value="male">Laki-laki</option>
+                        <option value="female">Perempuan</option>
+                    </select>
+                    <input type="number" id="age" placeholder="Usia">
+                    <select id="activity">
+                        <option value="1.2">Tidak aktif</option>
+                        <option value="1.375">Sedikit aktif</option>
+                        <option value="1.55">Cukup aktif</option>
+                        <option value="1.725">Sangat aktif</option>
+                    </select>
+                    <button class="btn" onclick="calculateCalories()">Hitung Kalori</button>
+                    <div id="calorie-result" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Sleep Tracker -->
+                <div class="feature-card">
+                    <h3>😴 Pelacak Tidur</h3>
+                    <p>Catat pola tidur Anda</p>
+                    <input type="time" id="sleep-time" placeholder="Waktu Tidur">
+                    <input type="time" id="wake-time" placeholder="Waktu Bangun">
+                    <button class="btn" onclick="trackSleep()">Catat Tidur</button>
+                    <div id="sleep-result" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Heart Rate -->
+                <div class="feature-card">
+                    <h3>❤️ Cek Detak Jantung</h3>
+                    <p>Monitor detak jantung istirahat Anda</p>
+                    <input type="number" id="heart-rate" placeholder="Detak per menit">
+                    <button class="btn" onclick="checkHeartRate()">Cek Status</button>
+                    <div id="heart-result" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Medicine Reminder -->
+                <div class="feature-card">
+                    <h3>💊 Pengingat Obat</h3>
+                    <p>Atur jadwal minum obat</p>
+                    <input type="text" id="medicine-name" placeholder="Nama Obat">
+                    <input type="time" id="medicine-time" placeholder="Waktu">
+                    <button class="btn" onclick="setMedicineReminder()">Atur Pengingat</button>
+                    <div id="medicine-status" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <h2>Berita & Informasi Kesehatan Terkini</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/667eea/ffffff?text=Vitamin+D" alt="Vitamin D">
+                    <div class="news-content">
+                        <div class="news-date">15 November 2024</div>
+                        <h3 class="news-title">Pentingnya Vitamin D untuk Imunitas</h3>
+                        <p class="news-excerpt">Penelitian terbaru menunjukkan bahwa vitamin D memiliki peran penting dalam meningkatkan sistem kekebalan tubuh. Paparan sinar matahari pagi selama 15-20 menit dapat membantu produksi vitamin D alami.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/764ba2/ffffff?text=Olahraga" alt="Olahraga">
+                    <div class="news-content">
+                        <div class="news-date">14 November 2024</div>
+                        <h3 class="news-title">30 Menit Olahraga Setiap Hari</h3>
+                        <p class="news-excerpt">WHO merekomendasikan minimal 30 menit aktivitas fisik setiap hari untuk menjaga kesehatan jantung dan mencegah berbagai penyakit kronis. Olahraga ringan seperti jalan kaki sudah cukup bermanfaat.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/f093fb/ffffff?text=Nutrisi" alt="Nutrisi">
+                    <div class="news-content">
+                        <div class="news-date">13 November 2024</div>
+                        <h3 class="news-title">Pola Makan Seimbang untuk Hidup Sehat</h3>
+                        <p class="news-excerpt">Ahli gizi menekankan pentingnya mengonsumsi makanan dengan gizi seimbang. Perbanyak sayur, buah, protein tanpa lemak, dan kurangi makanan olahan untuk kesehatan optimal.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/4facfe/ffffff?text=Mental+Health" alt="Mental Health">
+                    <div class="news-content">
+                        <div class="news-date">12 November 2024</div>
+                        <h3 class="news-title">Kesehatan Mental Sama Pentingnya</h3>
+                        <p class="news-excerpt">Kesehatan mental adalah bagian integral dari kesehatan secara keseluruhan. Meditasi, yoga, dan konseling dapat membantu mengelola stres dan meningkatkan kesejahteraan mental.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/00f2fe/ffffff?text=Hidrasi" alt="Hidrasi">
+                    <div class="news-content">
+                        <div class="news-date">11 November 2024</div>
+                        <h3 class="news-title">8 Gelas Air Putih Sehari</h3>
+                        <p class="news-excerpt">Dehidrasi dapat menyebabkan berbagai masalah kesehatan. Pastikan Anda minum minimal 8 gelas air putih sehari untuk menjaga fungsi organ tubuh tetap optimal.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/43e97b/ffffff?text=Tidur+Cukup" alt="Tidur">
+                    <div class="news-content">
+                        <div class="news-date">10 November 2024</div>
+                        <h3 class="news-title">Kualitas Tidur Pengaruhi Produktivitas</h3>
+                        <p class="news-excerpt">Tidur yang cukup dan berkualitas (7-9 jam) sangat penting untuk pemulihan tubuh, konsolidasi memori, dan menjaga kesehatan mental serta fisik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips" id="tips">
+        <div class="container">
+            <h2>Tips Hidup Sehat Harian</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-icon">🥗</div>
+                    <h3>Makan Sayur & Buah</h3>
+                    <p>Konsumsi minimal 5 porsi sayur dan buah setiap hari untuk mendapatkan vitamin dan mineral yang cukup</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🏃</div>
+                    <h3>Aktif Bergerak</h3>
+                    <p>Lakukan aktivitas fisik minimal 30 menit sehari untuk menjaga kesehatan jantung dan otot</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💤</div>
+                    <h3>Tidur Berkualitas</h3>
+                    <p>Tidur 7-9 jam setiap malam untuk pemulihan tubuh dan kesehatan mental yang optimal</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🧘</div>
+                    <h3>Kelola Stres</h3>
+                    <p>Praktikkan meditasi atau yoga untuk mengurangi stres dan meningkatkan kesejahteraan mental</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🚭</div>
+                    <h3>Hindari Rokok</h3>
+                    <p>Jauhi rokok dan asap rokok untuk mencegah berbagai penyakit berbahaya</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🏥</div>
+                    <h3>Cek Kesehatan Rutin</h3>
+                    <p>Lakukan pemeriksaan kesehatan berkala untuk deteksi dini dan pencegahan penyakit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <h3>Hubungi Kami</h3>
+            <p>Email: info@hidupsehat.com | Telepon: (021) 123-4567</p>
+            <p>Alamat: Jl. Sehat Sejahtera No. 123, Jakarta</p>
+            <div class="creator">
+                <p><strong>Created with ❤️ by Icha Lhutfiah</strong></p>
+                <p>© 2024 Hidup Sehat - Portal Kesehatan Terpercaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>🎉 Selamat Datang!</h2>
+            <p id="modal-message">Terima kasih telah bergabung dengan komunitas Hidup Sehat!</p>
+        </div>
+    </div>
+
+    <script>
+        // BMI Calculator
+        function calculateBMI() {
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            
+            if (weight && height) {
+                const heightInMeters = height / 100;
+                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(1);
+                let status = '';
+                let color = '';
+                
+                if (bmi < 18.5) {
+                    status = 'Kurus';
+                    color = '#ffc107';
+                } else if (bmi < 25) {
+                    status = 'Normal';
+                    color = '#28a745';
+                } else if (bmi < 30) {
+                    status = 'Gemuk';
+                    color = '#fd7e14';
+                } else {
+                    status = 'Obesitas';
+                    color = '#dc3545';
+                }
+                
+                document.getElementById('bmi-result').innerHTML = 
+                    `<strong style="color: ${color}">BMI Anda: ${bmi} (${status})</strong>`;
+                
+                showNotificationMessage(`BMI Anda adalah ${bmi} (${status}). ${status === 'Normal' ? 'Pertahankan pola hidup sehat!' : 'Mari tingkatkan pola hidup sehat!'}`);
+            } else {
+                alert('Mohon isi semua field!');
+            }
+        }
+
+        // Water Reminder
+        let waterInterval;
+        function setWaterReminder() {
+            const interval = document.getElementById('water-interval').value;
+            
+            if (waterInterval) {
+                clearInterval(waterInterval);
+            }
+            
+            document.getElementById('water-status').innerHTML = 
+                '<strong style="color: #28a745">✓ Pengingat aktif!</strong>';
+            
+            showNotificationMessage(`Pengingat minum air setiap ${interval} menit telah diaktifkan!`);
+            
+            waterInterval = setInterval(() => {
+                if (Notification.permission === "granted") {
+                    new Notification("💧 Waktunya Minum Air!", {
+                        body: "Jangan lupa minum air putih untuk menjaga hidrasi tubuh!",
+                        icon: "💧"
+                    });
+                } else {
+                    showNotificationMessage("💧 Waktunya minum air putih!");
+                }
+            }, interval * 60000);
+        }
+
+        // Calorie Calculator
+        function calculateCalories() {
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            if (weight && height && age) {
+                let bmr;
+                if (gender === 'male') {
+                    bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+                } else {
+                    bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+                }
+                
+                const calories = Math.round(bmr * activity);
+                
+                document.getElementById('calorie-result').innerHTML = 
+                    `<strong style="color: #667eea">Kebutuhan kalori: ${calories} kkal/hari</strong>`;
+                
+                showNotificationMessage(`Kebutuhan kalori harian Anda adalah ${calories} kkal. Sesuaikan asupan makanan dengan kebutuhan ini!`);
+            } else {
+                alert('Mohon isi semua field!');
+            }
+        }
+
+        // Sleep Tracker
+        function trackSleep() {
+            const sleepTime = document.getElementById('sleep-time').value;
+            const wakeTime = document.getElementById('wake-time').value;
+            
+            if (sleepTime && wakeTime) {
+                const sleep = new Date(`2000-01-01 ${sleepTime}`);
+                const wake = new Date(`2000-01-01 ${wakeTime}`);
+                
+                if (wake < sleep) {
+                    wake.setDate(wake.getDate() + 1);
+                }
+                
+                const duration = (wake - sleep) / (1000 * 60 * 60);
+                let quality = '';
+                let color = '';
+                
+                if (duration < 6) {
+                    quality = 'Kurang tidur';
+                    color = '#dc3545';
+                } else if (duration <= 9) {
+                    quality = 'Tidur ideal';
+                    color = '#28a745';
+                } else {
+                    quality = 'Terlalu lama';
+                    color = '#ffc107';
+                }
+                
+                document.getElementById('sleep-result').innerHTML = 
+                    `<strong style="color: ${color}">Durasi: ${duration.toFixed(1)} jam (${quality})</strong>`;
+                
+                const sleepData = {
+                    date: new Date().toLocaleDateString(),
+                    duration: duration.toFixed(1),
+                    quality: quality
+                };
+                localStorage.setItem('lastSleep', JSON.stringify(sleepData));
+                
+                showNotificationMessage(`Tidur Anda ${duration.toFixed(1)} jam (${quality}). ${quality === 'Tidur ideal' ? 'Bagus, pertahankan!' : 'Perbaiki pola tidur Anda!'}`);
+            } else {
+                alert('Mohon isi waktu tidur dan bangun!');
+            }
+        }
+
+        // Heart Rate Checker
+        function checkHeartRate() {
+            const rate = document.getElementById('heart-rate').value;
+            
+            if (rate) {
+                let status = '';
+                let color = '';
+                
+                if (rate < 60) {
+                    status = 'Rendah (Bradycardia)';
+                    color = '#ffc107';
+                } else if (rate <= 100) {
+                    status = 'Normal';
+                    color = '#28a745';
+                } else {
+                    status = 'Tinggi (Tachycardia)';
+                    color = '#dc3545';
+                }
+                
+                document.getElementById('heart-result').innerHTML = 
+                    `<strong style="color: ${color}">Status: ${status}</strong>`;
+                
+                showNotificationMessage(`Detak jantung Anda ${rate} bpm (${status}). ${status === 'Normal' ? 'Jantung Anda sehat!' : 'Konsultasikan dengan dokter jika berlanjut.'}`);
+            } else {
+                alert('Mohon masukkan detak jantung!');
+            }
+        }
+
+        // Medicine Reminder
+        function setMedicineReminder() {
+            const medicine = document.getElementById('medicine-name').value;
+            const time = document.getElementById('medicine-time').value;
+            
+            if (medicine && time) {
+                document.getElementById('medicine-status').innerHTML = 
+                    `<strong style="color: #28a745">✓ Pengingat ${medicine} pukul ${time} aktif!</strong>`;
+                
+                const medicines = JSON.parse(localStorage.getItem('medicines') || '[]');
+                medicines.push({ name: medicine, time: time });
+                localStorage.setItem('medicines', JSON.stringify(medicines));
+                
+                showNotificationMessage(`Pengingat obat ${medicine} telah diatur untuk pukul ${time}`);
+                
+                // Check medicine time every minute
+                setInterval(() => {
+                    const now = new Date();
+                    const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+                    
+                    if (currentTime === time) {
+                        if (Notification.permission === "granted") {
+                            new Notification(`💊 Waktunya Minum ${medicine}!`, {
+                                body: `Jangan lupa minum obat ${medicine} Anda!`,
+                                icon: "💊"
+                            });
+                        } else {
+                            showNotificationMessage(`💊 Waktunya minum ${medicine}!`);
+                        }
+                    }
+                }, 60000);
+            } else {
+                alert('Mohon isi nama obat dan waktu!');
+            }
+        }
+
+        // Notifications
+        function showNotification() {
+            showNotificationMessage('Selamat! Anda telah memulai perjalanan hidup sehat. Mari jaga kesehatan bersama!');
+        }
+
+        function showNotificationMessage(message) {
+            document.getElementById('modal-message').innerHTML = message;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Request notification permission
+        if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission();
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Welcome message
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showNotificationMessage('Selamat datang di Portal Hidup Sehat! Website ini dibuat oleh Icha Lhutfiah untuk membantu Anda menjalani hidup yang lebih sehat. Jelajahi berbagai fitur kesehatan yang tersedia!');
+            }, 1000);
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
